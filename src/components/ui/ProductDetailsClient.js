@@ -6,6 +6,7 @@ import MinimalProductCarousel from './MinimalProductCarousel';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import { useProducts } from '@/context/ProductContext';
+import { useToast } from '@/context/ToastContext';
 
 
 import { getDisplayPrice, getOldPrice, getDiscountText, getDefaultSizeName } from '@/lib/priceUtils';
@@ -50,6 +51,7 @@ export default function ProductDetailsClient({ product: serverProduct, productId
   const [shareUrl, setShareUrl] = useState('');
   const { cartItems, addToCart, initiateBuyNow } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
+  const { showToast } = useToast();
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -130,7 +132,10 @@ export default function ProductDetailsClient({ product: serverProduct, productId
           
           <div style={{ position: 'absolute', top: '24px', right: '24px', display: 'flex', gap: '16px', color: '#333', zIndex: 20 }}>
             <button 
-              onClick={() => { navigator.clipboard.writeText(window.location.href); alert('Product link copied to clipboard!'); }} 
+              onClick={() => {
+                navigator.clipboard.writeText(window.location.href);
+                showToast({ title: 'Link copied', message: 'Product link copied to clipboard' });
+              }} 
               style={{ background: 'rgba(255,255,255,0.7)', borderRadius: '50%', width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', border: 'none', cursor: 'pointer', boxShadow: '0 2px 5px rgba(0,0,0,0.1)' }}
             >
               <Share2 size={20} strokeWidth={1.5} />
@@ -245,7 +250,13 @@ export default function ProductDetailsClient({ product: serverProduct, productId
                   <button 
                     onClick={() => { 
                       const variantProduct = { ...product, _id: (product._id || product.id) + '-' + activeColor + '-' + activeSize, price: displayPrice, selectedColor: activeColor, selectedSize: activeSize, images: [images[activeImageIdx], ...images], imageUrl: images[activeImageIdx] || product.imageUrl };
-                      addToCart(variantProduct, 1); alert('Item added to Shopping Bag!'); 
+                      addToCart(variantProduct, 1);
+                      showToast({
+                        title: 'Added to cart',
+                        message: product?.title || 'Item added to your bag',
+                        actionLabel: 'View Cart',
+                        actionHref: '/cart',
+                      }); 
                     }} 
                     style={{ flex: 1, background: '#ffffff', color: '#7c5cbf', fontSize: '1.1rem', fontWeight: 800, padding: '16px', border: '2px solid #7c5cbf', borderRadius: '4px', cursor: 'pointer', letterSpacing: '1px', textTransform: 'uppercase', transition: 'background 0.2s' }}
                     onMouseOver={(e) => { e.currentTarget.style.background = '#f0edf9'; }}
@@ -316,7 +327,7 @@ export default function ProductDetailsClient({ product: serverProduct, productId
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', paddingBottom: '32px', borderBottom: '1px solid #e5e5e5', textAlign: 'center' }}>
-            {['Bedsheets', 'Comforter', 'Blankets', 'Dohars'].includes(product?.category) ? (
+            {['Bedsheets', 'Comforter', 'Blankets'].includes(product?.category) ? (
               <>
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
                   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#525252" strokeWidth="1.5"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a10 10 0 0 1 10 10"></path></svg>
@@ -333,25 +344,6 @@ export default function ProductDetailsClient({ product: serverProduct, productId
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
                   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#525252" strokeWidth="1.5"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
                   <span style={{ fontSize: '0.7rem', color: '#737373', lineHeight: 1.2 }}>Premium<br/>Quality</span>
-                </div>
-              </>
-            ) : product?.category === 'Mattress' || product?.category === 'Pillows' ? (
-              <>
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#525252', letterSpacing: '1px' }}>Ergo</span>
-                  <span style={{ fontSize: '0.7rem', color: '#737373', lineHeight: 1.2 }}>Support</span>
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#525252" strokeWidth="1.5"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>
-                  <span style={{ fontSize: '0.7rem', color: '#737373', lineHeight: 1.2 }}>Long<br/>Lasting</span>
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#525252" strokeWidth="1.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-                  <span style={{ fontSize: '0.7rem', color: '#737373', lineHeight: 1.2 }}>Easy<br/>Care</span>
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#525252" strokeWidth="1.5"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
-                  <span style={{ fontSize: '0.7rem', color: '#737373', lineHeight: 1.2 }}>High<br/>Density</span>
                 </div>
               </>
             ) : (

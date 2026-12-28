@@ -5,6 +5,7 @@ import { Heart, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useWishlist } from '@/context/WishlistContext';
 import { useCart } from '@/context/CartContext';
 import { useProducts } from '@/context/ProductContext';
+import { useToast } from '@/context/ToastContext';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import styles from './DealOfTheDay.module.css';
@@ -17,6 +18,7 @@ export default function DealOfTheDay() {
   const { toggleWishlist, isInWishlist } = useWishlist();
   const { cartItems, addToCart, initiateBuyNow } = useCart();
   const { products, isMounted } = useProducts();
+  const { showToast } = useToast();
 
   const trackRef = useRef(null);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -204,7 +206,17 @@ export default function DealOfTheDay() {
                     <>
                       <button 
                         className={styles.addToCartBtn}
-                        onClick={(e) => { e.preventDefault(); e.stopPropagation(); addToCart({ ...deal, price: deal.price || deal.currentPrice }, 1); alert(`${deal.title} added to cart!`); }}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          addToCart({ ...deal, price: deal.price || deal.currentPrice }, 1);
+                          showToast({
+                            title: 'Added to cart',
+                            message: deal.title,
+                            actionLabel: 'View Cart',
+                            actionHref: '/cart',
+                          });
+                        }}
                         style={{ flex: 1, background: cartItems?.some(item => (item._id || item.id) === (deal._id || deal.id)) ? '#f0edf9' : '#fff', color: cartItems?.some(item => (item._id || item.id) === (deal._id || deal.id)) ? '#5a3fc0' : '#3b2d6e', border: '1px solid #d4cce8', padding: '10px 4px', fontSize: '0.85rem', whiteSpace: 'nowrap', height: '42px', display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box' }}
                       >
                         {cartItems?.some(item => (item._id || item.id) === (deal._id || deal.id)) ? 'In Cart' : 'Add To Cart'}

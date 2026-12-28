@@ -12,8 +12,8 @@ const REVIEWS = [
   },
   {
     id: 2,
-    quote: "The blackout velvet curtains completely transformed my living room with gorgeous",
-    highlight: "textures.",
+    quote: "The cozy flannel blankets completely transformed my bedroom evenings with gorgeous",
+    highlight: "warmth.",
     author: "RAHUL M.",
     location: "Mumbai",
   },
@@ -33,7 +33,7 @@ const REVIEWS = [
   },
   {
     id: 5,
-    quote: "Outstanding customer service and the plush cushions are simply",
+    quote: "Outstanding customer service and the pure cotton prints are simply",
     highlight: "stunning.",
     author: "VIKRAM R.",
     location: "Pune",

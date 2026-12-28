@@ -7,6 +7,7 @@ import { LayoutDashboard, ShoppingBag, Users, Settings, LogOut, TrendingUp, Doll
 import { useOrders } from '@/context/OrderContext';
 import { useProducts } from '@/context/ProductContext';
 import { useMessages } from '@/context/MessageContext';
+import { ACTIVE_CATEGORIES } from '@/lib/categories';
 
 const revData = [
   { name: 'Mon', revenue: 4000 },
@@ -21,9 +22,7 @@ const revData = [
 const catData = [
   { name: 'Bedsheets', sales: 4000 },
   { name: 'Comforters', sales: 3000 },
-  { name: 'Mattresses', sales: 2000 },
-  { name: 'Cushions', sales: 2780 },
-  { name: 'Curtains', sales: 1890 },
+  { name: 'Blankets', sales: 2500 },
 ];
 
 export default function AdminPage() {
@@ -935,7 +934,9 @@ export default function AdminPage() {
                 <div>
                   <label style={{ display: 'block', marginBottom: '8px', fontWeight: 600, color: '#334155', fontSize: '0.9rem' }}>Primary Category Placement</label>
                   <select value={newProd.category} onChange={e => setNewProd({...newProd, category: e.target.value})} style={{ width: '100%', padding: '12px 16px', border: '1px solid #cbd5e1', borderRadius: '8px', outline: 'none', fontSize: '0.95rem', background: '#fff', boxSizing: 'border-box' }}>
-                    <option value="Bedsheets">Bedsheets</option><option value="Comforter">Comforter</option><option value="Blankets">Blankets</option><option value="Dohars">Dohars</option><option value="Mattress">Mattress</option><option value="Cushions">Cushions</option><option value="Cushion Covers">Cushion Covers</option><option value="Sofa Covers">Sofa Covers</option><option value="Carpets">Carpets</option><option value="Runners">Runners</option><option value="Curtains">Curtains</option><option value="Roller Curtains">Roller Curtains</option><option value="Zebra Curtains">Zebra Curtains</option><option value="Mosquito Net">Mosquito Net</option><option value="Pillows">Pillows</option><option value="Door Mats">Door Mats</option><option value="Hand Towels">Hand Towels</option>
+                    {ACTIVE_CATEGORIES.map(cat => (
+                      <option key={cat.slug} value={cat.name}>{cat.name}</option>
+                    ))}
                   </select>
                 </div>
               </div>

@@ -3,17 +3,17 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import styles from './Footer.module.css';
+import { ACTIVE_CATEGORIES } from '@/lib/categories';
 
 export default function Footer() {
   const pathname = usePathname();
+  const [email, setEmail] = useState('');
+  const [subStatus, setSubStatus] = useState(null); // 'loading' | 'success' | 'error'
+  const [subMessage, setSubMessage] = useState('');
 
   if (pathname?.startsWith('/admin')) {
     return null;
   }
-
-  const [email, setEmail] = useState('');
-  const [subStatus, setSubStatus] = useState(null); // 'loading' | 'success' | 'error'
-  const [subMessage, setSubMessage] = useState('');
 
   const handleSubscribe = async () => {
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -63,11 +63,12 @@ export default function Footer() {
         <div className={styles.col}>
           <h3>Shop</h3>
           <ul className={styles.linkList}>
-            <li><Link href="/category/bedsheets" className={styles.link}>Bedsheets</Link></li>
-            <li><Link href="/category/curtains" className={styles.link}>Curtains</Link></li>
-            <li><Link href="/category/mattress" className={styles.link}>Mattress</Link></li>
-            <li><Link href="/category/comforter" className={styles.link}>Comforter</Link></li>
-            <li><Link href="/category/cushions" className={styles.link}>Cushions</Link></li>
+            {ACTIVE_CATEGORIES.map((category) => (
+              <li key={category.slug}>
+                <Link href={`/category/${category.slug}`} className={styles.link}>{category.name}</Link>
+              </li>
+            ))}
+            <li><Link href="/shop" className={styles.link}>All Products</Link></li>
           </ul>
         </div>
 

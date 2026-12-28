@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Heart } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
+import { useToast } from '@/context/ToastContext';
 import styles from './ProductCard.module.css';
 import { getDisplayPrice, getOldPrice } from '@/lib/priceUtils';
 import { getProductUrl } from '@/lib/slugUtils';
@@ -12,6 +13,7 @@ import { encodeImg } from '@/lib/imageUtils';
 export default function ProductCard({ product }) {
   const { cartItems, addToCart, initiateBuyNow } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
+  const { showToast } = useToast();
   const [isHovered, setIsHovered] = useState(false);
   const [addedNotice, setAddedNotice] = useState(false);
 
@@ -146,6 +148,12 @@ export default function ProductCard({ product }) {
                   addToCart(product);
                   setAddedNotice(true);
                   setTimeout(() => setAddedNotice(false), 1800);
+                  showToast({
+                    title: 'Added to cart',
+                    message: product?.title || 'Item added to your bag',
+                    actionLabel: 'View Cart',
+                    actionHref: '/cart',
+                  });
                 }}
               >
                 {addedNotice ? '✓ Added' : 'Add To Cart'}

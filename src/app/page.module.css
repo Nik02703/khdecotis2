@@ -24,8 +24,12 @@
 
 .heroOverlay {
   position: absolute;
-  top: 0; left: 0; width: 100%; height: 100%;
-  background: rgba(0, 0, 0, 0.35); /* Elegant overlay to make white text pop */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  /* Elegant overlay to make white text pop */
   z-index: 1;
 }
 
@@ -58,15 +62,16 @@
   margin-bottom: var(--spacing-3);
   color: #fff;
   letter-spacing: -0.01em;
-  text-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
 }
 
 .heroSubtitle {
   font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-  margin-bottom: var(--spacing-3); /* Tightened gap between text and button */
+  margin-bottom: var(--spacing-3);
+  /* Tightened gap between text and button */
   font-weight: 300;
   opacity: 0.9;
-  text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
   line-height: 1.6;
   letter-spacing: 0.02em;
 }
@@ -100,13 +105,16 @@
 /* Categories Setup */
 .categoryGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--spacing-4);
+  align-items: stretch;
 }
 
 .categoryCard {
   position: relative;
-  height: 350px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
   border-radius: var(--radius-lg);
   overflow: hidden;
   display: flex;
@@ -115,7 +123,7 @@
   text-decoration: none;
   color: white;
   box-shadow: var(--shadow-md);
-  transition: all var(--transition-slow);
+  transition: box-shadow var(--transition-slow);
   padding: var(--spacing-2);
   box-sizing: border-box;
 }
@@ -123,20 +131,25 @@
 .categoryCard::before {
   content: '';
   position: absolute;
-  top: 0; left: 0; width: 100%; height: 100%;
-  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.4) 100%);
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0.4) 100%);
   transition: opacity var(--transition-normal);
   z-index: 1;
 }
 
 .categoryCard:hover {
-  transform: translateY(-8px);
   box-shadow: var(--shadow-lg);
 }
 
 .categoryImg {
   position: absolute;
-  top: 0; left: 0; width: 100%; height: 100%;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -155,7 +168,7 @@
   width: 100%;
   padding: 0 var(--spacing-2);
   margin: 0;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.6), 0 4px 16px rgba(0,0,0,0.4);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6), 0 4px 16px rgba(0, 0, 0, 0.4);
   letter-spacing: 0.02em;
   color: #fff;
   line-height: 1.2;
@@ -179,9 +192,13 @@
 
 .promoBg {
   position: absolute;
-  top: 0; left: 0; width: 100%; height: 100%;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  opacity: 0.35; /* Faded backing */
+  opacity: 0.35;
+  /* Faded backing */
   z-index: 0;
 }
 
@@ -200,8 +217,9 @@
   font-weight: 600;
   margin-bottom: var(--spacing-2);
   letter-spacing: -0.02em;
-  text-shadow: 0 4px 16px rgba(0,0,0,0.6);
-  color: var(--secondary); /* Gorgeous golden taupe pop */
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+  color: var(--secondary);
+  /* Gorgeous golden taupe pop */
   line-height: 1.1;
 }
 
@@ -213,7 +231,7 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #fff;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
 @media (max-width: 600px) {
@@ -221,34 +239,43 @@
     height: 100vh;
     min-height: 650px;
   }
+
   .heroContent {
     width: 90%;
     top: 50%;
   }
+
   .heroTitle {
     font-size: 2rem;
     margin-bottom: 1rem;
   }
+
   .heroSubtitle {
     font-size: 1rem;
     line-height: 1.4;
     margin-bottom: 1.5rem;
   }
+
   .categoryGrid {
     grid-template-columns: repeat(2, 1fr);
     gap: var(--spacing-3);
   }
+
   .categoryCard {
-    height: 220px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
     padding: var(--spacing-2) var(--spacing-1);
     border-radius: var(--radius-md);
   }
+
   .categoryTitle {
     font-size: clamp(1.05rem, 3.8vw, 1.25rem);
     padding: 0 6px;
     text-align: center;
     line-height: 1.2;
   }
+
   .section {
     padding-top: 8rem;
     margin-top: 4rem;
@@ -257,13 +284,17 @@
 
 @media (max-width: 1024px) and (min-width: 601px) {
   .categoryGrid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--spacing-3);
   }
+
   .categoryCard {
-    height: 260px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
     padding: var(--spacing-2);
   }
+
   .categoryTitle {
     font-size: clamp(1.1rem, 2vw, 1.4rem);
     line-height: 1.2;

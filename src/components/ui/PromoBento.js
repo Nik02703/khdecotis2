@@ -4,39 +4,25 @@ import styles from './PromoBento.module.css';
 const PROMOS = [
   {
     id: 1,
-    title: "DOOR MATS",
-    discount: "Up to 55% OFF",
-    link: "/category/doormats",
-    image: "/door_mat.avif",
+    title: "BEDSHEETS",
+    discount: "Up to 65% OFF",
+    link: "/category/bedsheets",
+    image: "/bedsheets.png",
     tall: true
   },
   {
     id: 2,
-    title: "HAND TOWELS",
-    discount: "Up to 40% OFF",
-    link: "/category/handtowels",
-    image: "/hand_towels.webp"
+    title: "COMFORTERS",
+    discount: "Up to 45% OFF",
+    link: "/category/comforter",
+    image: "/Blanket.avif"
   },
   {
     id: 3,
-    title: "CUSHIONS",
-    discount: "Up to 60% OFF",
-    link: "/category/cushions",
-    image: "/cushions.avif"
-  },
-  {
-    id: 4,
-    title: "PILLOWS",
+    title: "BLANKETS",
     discount: "Up to 50% OFF",
-    link: "/category/pillows",
-    image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1000&q=80"
-  },
-  {
-    id: 5,
-    title: "BEDSHEETS",
-    discount: "Up to 65% OFF",
-    link: "/category/bedsheets",
-    image: "/bedsheets.png"
+    link: "/category/blankets",
+    image: "/blankets.png"
   }
 ];
 

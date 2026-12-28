@@ -10,7 +10,7 @@ import { getProductUrl } from '@/lib/slugUtils';
 import { getDisplayPrice, getOldPrice } from '@/lib/priceUtils';
 import { searchProducts, parseSearchQuery } from '@/lib/searchUtils';
 
-const SEARCH_TERMS = ['bedsheets', 'KHD-123', 'mattress', 'blankets', 'curtains'];
+const SEARCH_TERMS = ['bedsheets', 'KHD-123', 'comforters', 'blankets'];
 
 export default function SearchBar() {
   const router = useRouter();

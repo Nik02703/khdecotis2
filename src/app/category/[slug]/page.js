@@ -1,42 +1,36 @@
 'use client';
 import { useState, useMemo, use } from 'react';
+import Link from 'next/link';
 import ProductCard from '@/components/ui/ProductCard';
 import { useProducts } from '@/context/ProductContext';
 import { getDisplayPrice } from '@/lib/priceUtils';
+import { findActiveCategory, matchesCategory } from '@/lib/categories';
 
 export default function CategoryDetailsPage({ params }) {
   // Unwrap the Next.js 15 Promise-based params using React.use()
   const unwrappedParams = use(params);
   const slug = unwrappedParams?.slug || 'Category';
-  const categoryName = slug.charAt(0).toUpperCase() + slug.slice(1);
+  const activeCategory = findActiveCategory(slug);
+  const isAllShop = slug.toLowerCase() === 'shop';
+  const categoryName = activeCategory
+    ? activeCategory.name
+    : isAllShop
+      ? 'All Products'
+      : slug.charAt(0).toUpperCase() + slug.slice(1).replace(/-/g, ' ');
 
   const [sortOrder, setSortOrder] = useState('popular');
   const [filterPrice, setFilterPrice] = useState('all');
   const [isMobileSortOpen, setIsMobileSortOpen] = useState(false);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
-  const { products, isMounted } = useProducts();
+  const { products } = useProducts();
 
-  // Derive products specifically for this category constraint
+  // Derive products specifically for active categories only
   const filteredProducts = useMemo(() => {
-    let pool = products.filter(p => {
-      if (!slug || slug === 'shop') return true;
-      const cat = p?.category?.toLowerCase() || '';
-      const target = slug.toLowerCase();
-      
-      // Normalize category and target (strip trailing s/es and normalize punctuation/spaces)
-      const normalize = str => (str || '').toLowerCase().replace(/[-_]/g, ' ').trim();
-      const normCat = normalize(cat);
-      const normTarget = normalize(target);
-      if (normCat === normTarget) return true;
-      if (normCat.replace(/e?s$/, '') === normTarget.replace(/e?s$/, '')) return true;
+    if (!isAllShop && !activeCategory) return [];
 
-      // Alias common synonyms and hyphenated slug → DB category name
-      if (normTarget.includes('bedsheet') && (normCat.includes('bedding') || normCat.includes('bedroom'))) return true;
-      if (normTarget.includes('decor') && (normCat.includes('decor') || normCat.includes('accessories'))) return true;
-      if (normTarget.includes('doormat') && normCat.includes('door mat')) return true;
-      if (normTarget.includes('handtowel') && normCat.includes('hand towel')) return true;
-      
-      return false;
+    let pool = products.filter(p => {
+      if (isAllShop) return true;
+      return matchesCategory(p?.category, slug);
     });
     
     // No fallback; if category is empty, it should be empty rather than showing all products
@@ -48,7 +42,7 @@ export default function CategoryDetailsPage({ params }) {
     if (sortOrder === 'highToLow') pool.sort((a,b) => getDisplayPrice(b) - getDisplayPrice(a));
 
     return pool;
-  }, [slug, sortOrder, filterPrice, products]);
+  }, [isAllShop, activeCategory, slug, sortOrder, filterPrice, products]);
 
   return (
     <div style={{ background: '#fff', minHeight: '100vh' }}>
@@ -86,6 +80,11 @@ export default function CategoryDetailsPage({ params }) {
            {filteredProducts.map((p, idx) => (
              <ProductCard key={p._id || p.id || `prod_${idx}`} product={p} />
            ))}
+        </div>
+      ) : !isAllShop && !activeCategory ? (
+        <div style={{ textAlign: 'center', padding: '5rem 0', color: '#64748b' }}>
+          <h3>This category is currently unavailable.</h3>
+          <Link href="/categories" style={{ display: 'inline-block', marginTop: '1rem', color: '#2563eb', textDecoration: 'underline' }}>Browse Active Categories</Link>
         </div>
       ) : (
         <div style={{ textAlign: 'center', padding: '5rem 0', color: '#64748b' }}>

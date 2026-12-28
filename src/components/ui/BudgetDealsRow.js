@@ -32,11 +32,11 @@ const DEFAULT_POPULAR_DEALS = [
   },
   {
     _id: 'deal_4',
-    title: 'Premium Soft Cushions (Set of 2)',
-    images: ['/cushions.avif'],
-    price: 799,
-    oldPrice: 1200,
-    slug: 'premium-soft-cushions-set-of-2'
+    title: 'Cozy Flannel Solid Blanket',
+    images: ['/blankets.png'],
+    price: 1999,
+    oldPrice: 3599,
+    slug: 'cozy-flannel-solid-blanket-design-1'
   }
 ];
 
@@ -141,47 +141,11 @@ export default function BudgetDealsRow({ products = [] }) {
             </div>
           </div>
 
-          {/* CARD 3: Under ₹399 - Pillows & Cushions */}
-          <Link href="/category/pillows" className={`${styles.dealCard} ${styles.cardPillows}`}>
+          {/* CARD 3: Cozy Blankets */}
+          <Link href="/category/blankets" className={`${styles.dealCard} ${styles.cardBlankets}`}>
             <img 
-              src="/deal_pillows.jpg" 
-              alt="Pillows & Cushions" 
-              className={styles.cardBgImage}
-              onError={(e) => {
-                e.currentTarget.onerror = null;
-                e.currentTarget.src = '/cushions.avif';
-              }}
-            />
-            
-            <div className={styles.cardHeader}>
-              <h3 className={`${styles.priceHeading} ${styles.textWhite}`}>Under ₹399</h3>
-              <p className={`${styles.subHeading} ${styles.textWhite}`}>Pillows & cushions</p>
-              <div className={`${styles.dualColTagline} ${styles.textWhite}`}>
-                <div className={styles.dualCol}>
-                  <span>Top</span>
-                  <span>brands</span>
-                </div>
-                <div className={styles.colDividerWhite} />
-                <div className={styles.dualCol}>
-                  <span>Latest</span>
-                  <span>trends</span>
-                </div>
-              </div>
-            </div>
-
-            <div className={styles.cardBottom}>
-              <div className={`${styles.actionCta} ${styles.actionCtaWhite}`}>
-                <span>Explore Pillows</span>
-                <span className={styles.arrowIcon}>&rarr;</span>
-              </div>
-            </div>
-          </Link>
-
-          {/* CARD 4 (Last Box): From ₹699 - Dohars & Comforters */}
-          <Link href="/category/dohars" className={`${styles.dealCard} ${styles.cardDohars}`}>
-            <img 
-              src="/deal_dohars.jpg" 
-              alt="Dohars & Comforters" 
+              src="/blankets.png" 
+              alt="Flannel solid blankets" 
               className={styles.cardBgImage}
               onError={(e) => {
                 e.currentTarget.onerror = null;
@@ -190,8 +154,44 @@ export default function BudgetDealsRow({ products = [] }) {
             />
             
             <div className={styles.cardHeader}>
-              <h3 className={`${styles.priceHeading} ${styles.textWhite}`}>From ₹699</h3>
-              <p className={`${styles.subHeading} ${styles.textWhite}`}>Dohars & comforters</p>
+              <h3 className={`${styles.priceHeading} ${styles.textDark}`}>From ₹1,999</h3>
+              <p className={`${styles.subHeading} ${styles.textDark}`}>Cozy solid blankets</p>
+              <div className={`${styles.dualColTagline} ${styles.textDark}`}>
+                <div className={styles.dualCol}>
+                  <span>Top</span>
+                  <span>brands</span>
+                </div>
+                <div className={styles.colDividerDark} />
+                <div className={styles.dualCol}>
+                  <span>Latest</span>
+                  <span>trends</span>
+                </div>
+              </div>
+            </div>
+
+            <div className={styles.cardBottom}>
+              <div className={`${styles.actionCta} ${styles.actionCtaDark}`}>
+                <span>Explore Blankets</span>
+                <span className={styles.arrowIcon}>&rarr;</span>
+              </div>
+            </div>
+          </Link>
+
+          {/* CARD 4 (Last Box): Comforters */}
+          <Link href="/category/comforter" className={`${styles.dealCard} ${styles.cardComforters}`}>
+            <img 
+              src="/deal_dohars.jpg" 
+              alt="Reversible comforters" 
+              className={styles.cardBgImage}
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = '/Blanket.avif';
+              }}
+            />
+            
+            <div className={styles.cardHeader}>
+              <h3 className={`${styles.priceHeading} ${styles.textWhite}`}>From ₹2,499</h3>
+              <p className={`${styles.subHeading} ${styles.textWhite}`}>Reversible comforters</p>
               <div className={`${styles.dualColTagline} ${styles.textWhite}`}>
                 <div className={styles.dualCol}>
                   <span>Top</span>
@@ -207,7 +207,7 @@ export default function BudgetDealsRow({ products = [] }) {
 
             <div className={styles.cardBottom}>
               <div className={`${styles.actionCta} ${styles.actionCtaWhite}`}>
-                <span>Explore Dohars</span>
+                <span>Explore Comforters</span>
                 <span className={styles.arrowIcon}>&rarr;</span>
               </div>
             </div>

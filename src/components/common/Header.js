@@ -6,12 +6,14 @@ import styles from './Header.module.css';
 import SearchBar from './SearchBar';
 import SidebarMenu from './SidebarMenu';
 import { useCart } from '@/context/CartContext';
+import { ACTIVE_CATEGORIES } from '@/lib/categories';
 
 export default function Header() {
   const pathname = usePathname();
   const { getCartCount } = useCart();
   const count = getCartCount();
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState(null);
 
   const hoverTimeout = useRef(null);
 
@@ -27,7 +29,14 @@ export default function Header() {
   const handleMouseLeave = () => {
     hoverTimeout.current = setTimeout(() => {
       setIsMegaMenuOpen(false);
+      setActiveDropdown(null);
     }, 150);
+  };
+
+  const closeMegaMenu = () => {
+    if (hoverTimeout.current) clearTimeout(hoverTimeout.current);
+    setActiveDropdown(null);
+    setIsMegaMenuOpen(false);
   };
 
   return (
@@ -82,96 +91,48 @@ export default function Header() {
           onMouseLeave={handleMouseLeave}
         >
           <div className={`container ${styles.megaMenuInner}`}>
-            <div className={styles.megaMenuItem}>
-              <Link href="/category/bedsheets" className={styles.megaMenuLink}>Bedroom</Link>
-              <div className={styles.megaMenuDropdown}>
-                <div className={`container ${styles.megaMenuDropdownInner}`}>
-                  <div className={styles.megaMenuCol}>
-                    <h4>Bedroom Essentials</h4>
-                    <Link href="/category/bedsheets">Bedsheets</Link>
-                    <Link href="/category/comforter">Comforters</Link>
-                    <Link href="/category/blankets">Blankets</Link>
-                    <Link href="/category/dohars">Dohars</Link>
-                    <Link href="/category/mattress">Mattresses</Link>
-                    <Link href="/category/pillows">Pillows</Link>
-                  </div>
-                  <div className={styles.megaMenuCol}>
-                    <h4>Featured</h4>
-                    <Link href="/shop">New Arrivals</Link>
-                    <Link href="/shop">Bestsellers</Link>
-                    <Link href="/shop" style={{color: '#e11d48'}}>Sale: Up to 40% Off</Link>
-                  </div>
-                  <div className={styles.megaMenuImageCol}>
-                    <img src="/bedsheets.png" alt="Featured Bedroom" style={{width: '200px', height: '140px', objectFit: 'cover'}} />
+            {ACTIVE_CATEGORIES.map((category) => (
+              <div
+                key={category.slug}
+                className={styles.megaMenuItem}
+                onMouseEnter={() => setActiveDropdown(category.slug)}
+                onMouseLeave={() => setActiveDropdown((prev) => (prev === category.slug ? null : prev))}
+              >
+                <Link href={`/category/${category.slug}`} className={styles.megaMenuLink} onClick={closeMegaMenu}>{category.label}</Link>
+                <div className={styles.megaMenuDropdown}>
+                  <div className={`container ${styles.megaMenuDropdownInner}`}>
+                    <div className={styles.megaMenuCol}>
+                      <h4>{category.label}</h4>
+                      <Link href={`/category/${category.slug}`} onClick={closeMegaMenu}>All {category.label}</Link>
+                      {ACTIVE_CATEGORIES.map((sub) => (
+                        <Link key={sub.slug} href={`/category/${sub.slug}`} onClick={closeMegaMenu}>{sub.label}</Link>
+                      ))}
+                    </div>
+                    <div className={styles.megaMenuCol}>
+                      <h4>Featured</h4>
+                      <Link href="/shop" onClick={closeMegaMenu}>New Arrivals</Link>
+                      <Link href="/shop" onClick={closeMegaMenu}>Bestsellers</Link>
+                      <Link href="/shop" style={{color: '#e11d48'}} onClick={closeMegaMenu}>Sale: Up to 40% Off</Link>
+                    </div>
+                    <div className={styles.megaMenuImageCol}>
+                      <img src={category.image} alt={`Featured ${category.label}`} className={styles.megaMenuImage} />
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
+            ))}
 
             <div className={styles.megaMenuItem}>
-              <Link href="/category/cushion-covers" className={styles.megaMenuLink}>Living Room</Link>
-              <div className={styles.megaMenuDropdown}>
-                <div className={`container ${styles.megaMenuDropdownInner}`}>
-                  <div className={styles.megaMenuCol}>
-                    <h4>Covers & Accents</h4>
-                    <Link href="/category/cushion-covers">Cushion Covers</Link>
-                    <Link href="/category/sofa-covers">Sofa Covers</Link>
-                    <Link href="/category/cushions">Cushions</Link>
-                  </div>
-                  <div className={styles.megaMenuCol}>
-                    <h4>Flooring</h4>
-                    <Link href="/category/carpets">Carpets</Link>
-                    <Link href="/category/runners">Runners</Link>
-                    <Link href="/category/doormats">Door Mats</Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className={styles.megaMenuItem}>
-              <Link href="/category/curtains" className={styles.megaMenuLink}>Curtains</Link>
-              <div className={styles.megaMenuDropdown}>
-                <div className={`container ${styles.megaMenuDropdownInner}`}>
-                  <div className={styles.megaMenuCol}>
-                    <h4>Curtains & Drapes</h4>
-                    <Link href="/category/roller-curtains">Roller Curtains</Link>
-                    <Link href="/category/zebra-curtains">Zebra Curtains</Link>
-                    <Link href="/category/curtains">All Curtains</Link>
-                  </div>
-                  <div className={styles.megaMenuCol}>
-                    <h4>Protection</h4>
-                    <Link href="/category/mosquito-net">Mosquito Net</Link>
-                  </div>
-                  <div className={styles.megaMenuImageCol}>
-                    <img src="/curtains.png" alt="Featured Curtains" style={{width: '200px', height: '140px', objectFit: 'cover'}} />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className={styles.megaMenuItem}>
-              <Link href="/category/handtowels" className={styles.megaMenuLink}>Bath & Towels</Link>
-              <div className={styles.megaMenuDropdown}>
-                <div className={`container ${styles.megaMenuDropdownInner}`}>
-                  <div className={styles.megaMenuCol}>
-                    <h4>Bath Essentials</h4>
-                    <Link href="/category/handtowels">Hand Towels</Link>
-                    <Link href="/category/doormats">Bath Mats</Link>
-                  </div>
-                  <div className={styles.megaMenuImageCol}>
-                    <img src="/hand_towels.webp" alt="Featured Towels" style={{width: '200px', height: '140px', objectFit: 'cover'}} />
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            <div className={styles.megaMenuItem}>
-              <Link href="/shop" className={styles.megaMenuLink} style={{color: '#ff4b4b'}}>ALL PRODUCTS</Link>
+              <Link href="/shop" className={styles.megaMenuLink} style={{color: '#ff4b4b'}} onClick={closeMegaMenu}>ALL PRODUCTS</Link>
             </div>
           </div>
         </nav>
 
       </header>
+      <div
+        className={`${styles.megaMenuBackdrop} ${isMegaMenuOpen && activeDropdown ? styles.megaMenuBackdropVisible : ''}`}
+        aria-hidden="true"
+      />
     </>
   );
 }

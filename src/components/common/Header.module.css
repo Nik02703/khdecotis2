@@ -1,7 +1,7 @@
 .header {
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 1002;
   background-color: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
@@ -9,6 +9,8 @@
 }
 
 .authNav {
+  position: relative;
+  z-index: 1002;
   background-color: #4a3b6e;
   color: #fff;
   text-align: center;
@@ -47,18 +49,20 @@
 
 .navLinks {
   display: flex;
-  gap: clamp(2.5rem, 3.5vw, 4rem); /* Increased space between navigation buttons */
+  gap: clamp(2rem, 3vw, 3.5rem);
   align-items: center;
 }
 
 .navLink {
-  font-size: 0.92rem; /* Refined slightly smaller size (between 0.85rem and 1.05rem) */
-  font-weight: 600;
+  font-family: var(--font-primary), 'Manrope', sans-serif;
+  font-size: clamp(0.98rem, 1.15vw, 1.12rem);
+  font-weight: 700;
+  line-height: 1.4;
   color: var(--text-main);
   position: relative;
   padding: 0.5rem 0;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   transition: color var(--transition-fast);
 }
 
@@ -184,7 +188,7 @@
 .megaMenuInner {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 40px;
 }
 
 .megaMenuItem {
@@ -194,10 +198,11 @@
 
 .megaMenuLink {
   color: #fff;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   transition: color 0.2s;
   padding: 16px 0;
 }
@@ -233,39 +238,74 @@
 
 .megaMenuDropdownInner {
   display: flex;
-  gap: 60px;
+  align-items: flex-start;
+  gap: 72px;
 }
 
 .megaMenuCol {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  min-width: 200px;
+  gap: 4px;
+  min-width: 260px;
 }
 
 .megaMenuCol h4 {
-  font-family: var(--font-primary), 'Manrope', sans-serif;
+  font-family: var(--font-ui), 'Inter', sans-serif;
   font-weight: 600;
-  font-size: 0.95rem;
-  color: #111;
-  margin-bottom: 8px;
-  border-bottom: 1px solid #eee;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #666;
+  margin-bottom: 10px;
+  border-bottom: 1.5px solid #111;
   padding-bottom: 8px;
 }
 
 .megaMenuCol a {
-  font-size: 0.9rem;
-  color: #555;
-  transition: color 0.2s;
+  font-family: var(--font-ui), 'Inter', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: #111;
+  padding: 2px 0;
+  transition: opacity 0.2s, color 0.2s;
 }
 
 .megaMenuCol a:hover {
-  color: #111;
-  text-decoration: underline;
+  color: #000;
+  opacity: 0.65;
+  text-decoration: none;
 }
 
 .megaMenuImageCol {
   margin-left: auto;
+}
+
+.megaMenuImage {
+  width: 240px;
+  height: 175px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.megaMenuBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  background: rgba(15, 23, 42, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.megaMenuBackdropVisible {
+  opacity: 1;
+  visibility: visible;
 }
 
 /* --- Mobile Menu Styles --- */
@@ -343,7 +383,8 @@
   .navLinks {
     display: none;
   }
-  .megaMenuBar {
+  .megaMenuBar,
+  .megaMenuBackdrop {
     display: none !important;
   }
   .mobileMenuBtn {

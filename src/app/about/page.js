@@ -17,7 +17,7 @@ export default function AboutPage() {
         <div className={styles.aboutContent}>
           <h1 className={styles.title}>About Us</h1>
           <p className={styles.text}>
-            Welcome to KH Decotis! We believe your home is your sanctuary, and we’re here to help you style up every corner. Found in the details, luxury is not just a status—it's an experience we aim to deliver through our curated collections of comforters, cushions, and decorative pieces.
+            Welcome to KH Decotis! We believe your home is your sanctuary, and we’re here to help you style up every corner. Found in the details, luxury is not just a status—it&apos;s an experience we aim to deliver through our curated collections of bedsheets, comforters, and blankets.
           </p>
         </div>
       </div>

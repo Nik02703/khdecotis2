@@ -8,6 +8,7 @@ import { OrderProvider } from '@/context/OrderContext';
 import { ProductProvider } from '@/context/ProductContext';
 import { MessageProvider } from '@/context/MessageContext';
 import { AuthProvider } from '@/context/AuthContext';
+import { ToastProvider } from '@/context/ToastContext';
 import { Manrope, Inter } from 'next/font/google';
 
 const manrope = Manrope({
@@ -51,10 +52,12 @@ export default function RootLayout({ children }) {
               <OrderProvider>
                 <CartProvider>
                   <WishlistProvider>
-                    <Header />
-                    <main>{children}</main>
-                    <Footer />
-                    <WhatsAppFloat />
+                    <ToastProvider>
+                      <Header />
+                      <main>{children}</main>
+                      <Footer />
+                      <WhatsAppFloat />
+                    </ToastProvider>
                   </WishlistProvider>
                 </CartProvider>
               </OrderProvider>

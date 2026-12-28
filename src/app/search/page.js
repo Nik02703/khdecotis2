@@ -39,7 +39,7 @@ function SearchResultsContent() {
         <div style={{ textAlign: 'center', padding: '6rem 0', background: '#f8fafc', borderRadius: '16px', border: '1px dashed #cbd5e1' }}>
           <Search size={48} color="#94a3b8" style={{ margin: '0 auto 16px' }} />
           <p style={{ color: '#64748b', fontSize: '1.1rem', marginBottom: '8px' }}>We couldn't find any products matching your query.</p>
-          <p style={{ color: '#94a3b8', fontSize: '0.95rem' }}>Try searching for generic terms like "Bedsheet" or "Pillow".</p>
+          <p style={{ color: '#94a3b8', fontSize: '0.95rem' }}>Try searching for generic terms like &quot;Bedsheet&quot;, &quot;Comforter&quot;, or &quot;Blanket&quot;.</p>
         </div>
       )}
     </div>
