@@ -10,18 +10,18 @@ import { MessageProvider } from '@/context/MessageContext';
 import { AuthProvider } from '@/context/AuthContext';
 import { ToastProvider } from '@/context/ToastContext';
 import WelcomePopup from '@/components/common/WelcomePopup';
-import { Manrope, Inter } from 'next/font/google';
+import localFont from 'next/font/local';
 
-const manrope = Manrope({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+const manrope = localFont({
+  src: './fonts/Manrope-Variable.woff2',
+  weight: '400 800',
   variable: '--font-manrope',
   display: 'swap',
 });
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const inter = localFont({
+  src: './fonts/Inter-Variable.woff2',
+  weight: '400 700',
   variable: '--font-inter',
   display: 'swap',
 });
@@ -41,11 +41,6 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${manrope.variable} ${inter.variable}`}>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-      </head>
       <body className={`${manrope.variable} ${inter.variable}`}>
         <AuthProvider>
           <MessageProvider>
