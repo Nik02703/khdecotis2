@@ -1,74 +1,311 @@
 .footer {
-  background-color: var(--primary);
-  color: #fff;
-  padding: 4rem 0 2rem 0;
+  background-color: #f1ecf9;
+  color: var(--primary);
+  padding: 4rem 0 2.5rem;
   margin-top: 4rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-ui), 'Inter', sans-serif;
 }
 
-.grid {
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 3.25rem;
+}
+
+.topTitle {
+  margin: 0;
+  font-family: var(--font-primary), 'Manrope', sans-serif;
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.topText {
+  margin: 0;
+  font-size: 0.96rem;
+  color: #433a5e;
+  line-height: 1.5;
+  flex: 1;
+  max-width: 460px;
+}
+
+.storeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--primary);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 15px 30px;
+  border-radius: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.storeBtn:hover {
+  background-color: var(--secondary);
+  transform: translateY(-1px);
+}
+
+.mainGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 2rem;
-  margin-bottom: 2rem;
+  grid-template-columns: repeat(4, minmax(120px, 1fr)) minmax(280px, 1.75fr) auto;
+  gap: 32px;
+  align-items: start;
+  padding-bottom: 3.5rem;
 }
 
-.col h3 {
-  color: #fff;
-  font-size: 1.25rem;
-  margin-bottom: 1rem;
+.colHeading {
+  margin: 0 0 18px;
+  font-family: var(--font-ui), 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.01em;
 }
 
 .linkList {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
 }
 
 .link {
-  color: #d1d5db;
+  color: #433a5e;
   font-size: 0.9rem;
-  transition: color var(--transition-fast);
+  line-height: 1.45;
+  text-decoration: none;
+  transition: color 0.18s ease;
 }
 
 .link:hover {
-  color: var(--secondary);
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.newsletter {
+.newsletterCol {
   display: flex;
-  gap: 0.5rem;
-  margin-top: 1rem;
+  flex-direction: column;
+}
+
+.newsletterHeading {
+  margin: 0 0 6px;
+  font-family: var(--font-primary), 'Manrope', sans-serif;
+  font-size: clamp(1.65rem, 2.2vw, 2rem);
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.newsletterSub {
+  margin: 0 0 18px;
+  font-size: 0.9rem;
+  color: #433a5e;
+  line-height: 1.5;
+}
+
+.newsletterForm {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 390px;
+  height: 52px;
+  border: 1.5px solid var(--primary);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 4px 8px 4px 20px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.newsletterForm:focus-within {
+  border-color: var(--secondary);
+  background: #ffffff;
 }
 
 .input {
-  padding: 0.75rem;
-  border-radius: var(--radius-sm);
+  flex: 1;
+  min-width: 0;
   border: none;
+  background: transparent;
   outline: none;
   font-family: inherit;
-  flex: 1;
-}
-
-.btn {
-  background-color: var(--secondary);
+  font-size: 0.95rem;
   color: var(--text-main);
-  font-weight: 600;
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: all var(--transition-fast);
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.submitBtn {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   border: none;
+  background: transparent;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
-.btn:hover {
-  background-color: #f7ce9f;
+.submitBtn:hover:not(:disabled) {
+  background-color: rgba(59, 45, 110, 0.08);
+  transform: translateX(2px);
 }
 
-.bottom {
-  text-align: center;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  color: #9ca3af;
-  font-size: 0.85rem;
+.submitBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.consentText {
+  margin: 12px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  max-width: 380px;
+}
+
+.consentLink {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.statusMsg {
+  margin: 8px 0 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.statusSuccess {
+  color: #15803d;
+}
+
+.statusError {
+  color: #b91c1c;
+}
+
+.socialCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding-top: 4px;
+}
+
+.socialLink {
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 8px;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.socialLink:hover {
+  color: var(--secondary);
+  transform: translateY(-2px);
+}
+
+.bottomBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.bottomLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.bottomLink {
+  font-size: 0.8rem;
+  color: #433a5e;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.18s ease;
+}
+
+.bottomLink:hover {
+  color: var(--primary);
+}
+
+.copyright {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-left: 8px;
+}
+
+@media (max-width: 1024px) {
+  .topBar {
+    flex-wrap: wrap;
+  }
+
+  .mainGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 24px;
+  }
+
+  .newsletterCol {
+    grid-column: 1 / -1;
+  }
+
+  .socialCol {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 20px;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer {
+    padding: 3rem 0 4.5rem;
+  }
+
+  .topBar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding-bottom: 2.25rem;
+  }
+
+  .topTitle {
+    white-space: normal;
+  }
+
+  .mainGrid {
+    gap: 24px 16px;
+    padding-bottom: 2.25rem;
+  }
+
+  .copyright {
+    margin-left: 0;
+  }
 }
